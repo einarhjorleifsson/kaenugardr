@@ -29,6 +29,15 @@ and data in LFS, is kept apart and is not this one's history.
   front of each key changed, every number kept. The ledger as it was is
   `ledger_before_rename_20261203/` in the data folder. `latvia` is
   named for where most of its ports lie; its maker is not on record.
+- **Released: `v2026.12.03`**, the first, on 2026-12-03 at the
+  maintainer's word: `sites.parquet`, 184,358 sites, built at commit
+  b4e4c7d. The file at the public address was downloaded and is the
+  local one byte for byte, and the README's R examples ran against it;
+  the Python example is not run. A release is made with R's stored
+  GitHub credential: create it (`piggyback::pb_release_create()`), then
+  attach the file. piggyback's own upload did not see the new release;
+  the file went through GitHub's upload address for the release's id.
+  A released file is never replaced: a change is a new tag.
 - **A number never moves.** `pid` comes from the ledger
   (`$KAENUGARDR_DATA/ledger/`), append-only, extended by hand with
   `allocate_ports()`. Never rewrite a ledger file. Writing a batch
