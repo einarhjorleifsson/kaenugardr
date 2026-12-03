@@ -1,0 +1,197 @@
+# terms.yml — the terms each port list came on: what may be done with it, and what it asks for.
+#
+# Hand-kept. One entry per list that build/landing_site_feature.R reads, by the name it gives the list (`source`), and
+# one per context layer.
+#
+# How it was read. On 2026-12-03 Claude (AI) had each source's own page read through a fetch tool that summarises, so
+# a licence's name is as that tool returned it and no wording here is a checked quotation. No person has read the
+# pages. This is a record of what the pages say, not legal advice.
+#
+# Fields:
+#   what        the list, in a line
+#   file        where it sits under $KAENUGARDR_DATA/raw, and the script that fetched it
+#   file_dated  the date on the file in the old kaenugardr repository or under raw/: the file's, which is the
+#               fetch date only where a fetch script wrote it
+#   licence     the terms' name, or `not established`
+#   read        the page(s) read on 2026-12-03, or what could not be read
+#   attribution what the source asks a user to state
+#   pass_on     `yes`, `conditions` (yes, on the conditions named) or `not established`
+#   conditions  share-alike, non-commercial, copyleft
+#   open        what is not established
+
+iceland:
+  what: the harbours of Iceland and the Faroes, drawn and reviewed by the maintainer
+  file: raw/iceland/ports_iceland_faroe.gpkg, with raw/iceland/port_radius.parquet (made in fishycode from data that stays at MFRI)
+  licence: ODbL 1.0, by the maintainer's decision
+  read: nothing to read; the maintainer's own work
+  attribution: the maintainer's to state
+  pass_on: "yes"
+  decided: >
+    the maintainer, 2026-12-03, on the four lists with no written terms: "confirm them - all four go out under the
+    ODbL". The list is the maintainer's own work at MFRI.
+  open: what the polygons were drawn on is not recorded here
+
+denmark:
+  what: DTU Aqua's harbour polygons of north-west Europe (`havnepolygoner3`), a supplied file
+  file: raw/havnepolygoner3.gpkg (no script; supplied through WGSFD)
+  file_dated: 2026-04-27
+  licence: ODbL 1.0, by the maintainer's decision
+  read: github.com/ices-eg/WKSSFGEO, its LICENSE (MIT, "ICES Expert Groups", 2021), README and data folder
+  attribution: none stated
+  pass_on: "yes"
+  decided: >
+    the maintainer, 2026-12-03, on the four lists with no written terms: "confirm them - all four go out under the
+    ODbL". No written terms from the list's maker are on record.
+  open: >
+    WKSSFGEO's `data/harbours.rds` holds the same 942 polygons without names. The repository's MIT
+    licence allows reuse, but nothing says it covers the data files, and nowhere read is DTU Aqua named as the origin.
+    Our file is not that file: it came from a person, with names. Who to ask is the maintainer's knowledge.
+
+latvia:
+  what: 67 circles with a size class and a UN/LOCODE
+  file: raw/latvia/harbours.shp (no script; supplied)
+  licence: ODbL 1.0, by the maintainer's decision
+  read: nothing to read
+  attribution: not established
+  pass_on: "yes"
+  decided: >
+    the maintainer, 2026-12-03, on the four lists with no written terms: "confirm them - all four go out under the
+    ODbL". No written terms from the list's maker are on record.
+  open: no record of who made it, when, or on what terms
+
+portugal:
+  what: 178 Portuguese landing sites
+  file: raw/portugal/landings_portos.xlsx (no script; supplied)
+  licence: ODbL 1.0, by the maintainer's decision
+  read: nothing to read
+  attribution: not established
+  pass_on: "yes"
+  decided: >
+    the maintainer, 2026-12-03, on the four lists with no written terms: "confirm them - all four go out under the
+    ODbL". No written terms from the list's maker are on record.
+  open: no record of who made it, when, or on what terms
+
+emodnet:
+  what: EMODnet Human Activities' port locations (the WFS layer `portlocations`)
+  file: raw/ports_emodnet.gpkg (fetch/emodnet.R)
+  file_dated: 2026-04-27
+  licence: CC BY 4.0
+  read: >
+    emodnet.ec.europa.eu, the terms of use of EMODnet's services, data and data products, and the catalogue record
+    "Main Ports, Goods-Passengers-Vessels Traffic"
+  attribution: that the data were downloaded from the EMODnet portal, and the originators (the record names Eurofish and Cogea)
+  pass_on: "yes"
+  conditions: attribution; no share-alike, no non-commercial condition
+  open: >
+    whether the record read is the layer fetched (there are several ports records). The record takes positions from
+    GISCO's ports of 2013 and otherwise from UN/LOCODE, Lloyd's List, Marine Traffic, Vessel Tracker and port
+    authorities, whose own terms it does not address.
+
+gisco:
+  what: Eurostat GISCO's ports, as giscoR's gisco_get_ports() delivers them
+  file: raw/ports_giscoR.gpkg (fetch/gisco.R)
+  file_dated: 2026-05-02
+  licence: CC BY 4.0 (Eurostat's general copyright notice; the ports have no notice of their own)
+  read: ec.europa.eu/eurostat, GISCO's geodata and transport-networks pages and Eurostat's copyright notice; giscoR's help page
+  attribution: the source acknowledged and changes indicated
+  pass_on: "yes"
+  conditions: attribution; no share-alike
+  open: >
+    Eurostat's notice limits data it did not itself source, and data for countries outside the EU, EFTA and the
+    candidates, to non-commercial reuse. Whether the ports layer falls under either exception is not established.
+
+unlocode:
+  what: UN/LOCODE's locations with the port function (release 2025-1)
+  file: raw/unlocode.parquet (fetch/unlocode.R, from raw/unloccode_csv/)
+  file_dated: 2026-04-26
+  licence: taken as open (CC BY 4.0, the site's footer) by the maintainer's decision; its own three statements disagree
+  read: >
+    read by Claude in a browser on 2026-12-03, the pages themselves: unlocode.unece.org/terms,
+    unlocode.unece.org/publications (the footer), and the LICENSE and README of
+    opensource.unicc.org/un/unece/uncefact/vocab-locode. unece.org's own page stayed behind a bot check.
+  attribution: UN/LOCODE, UNECE, with the release (2025-1)
+  pass_on: "yes"
+  decided: >
+    the maintainer, 2026-12-03: "this is UN data so consider it open. so lets forget about the licence here, just
+    include as is." The list is passed on, credited. The pages' statements are kept below as read.
+  conditions: by the site's terms, none allowed; by the repository's licence, copyleft; by the footer, attribution only
+  open: >
+    (1) The site's Terms and Conditions give its materials for personal, non-commercial use, with no right to
+    redistribute them or to make derivative works, "subject to more specific restrictions that may apply to specific
+    Material". (2) The same site's footer says all UN/CEFACT standards are free to use under CC BY 4.0. (3) The
+    repository, whose README says it holds the live dataset, is under the GPL 3.0 or later. Only the footer's reading
+    would let the list into a table passed on under the ODbL, and it speaks of standards, not of the data. A question
+    to the UN/LOCODE secretariat would remove the doubt; it has not been asked.
+
+vmstools:
+  what: the `harbours` dataset inside the R package vmstools 0.77 (over 3,500 points, mostly European)
+  file: raw/ports_vmstools.gpkg (fetch/vmstools.R)
+  file_dated: 2026-04-27
+  licence: GPL (>= 2), the package's; the dataset has no terms of its own
+  read: github.com/nielshintzen/vmstools, the package's DESCRIPTION and the help page of `harbours`
+  attribution: none stated; the help page's only reference is the EU Lot 2 project and the package's author
+  pass_on: conditions
+  conditions: copyleft (the GPL), if the package's licence is read as covering its data
+  open: where the positions came from; whether the authors mean the GPL to bind a list of positions
+
+gfw:
+  what: Global Fishing Watch's named anchorages; NOT in the table, left out for their terms
+  file: none
+  licence: CC BY-NC 4.0 by GFW's general terms; the dataset's own licence not read
+  read: >
+    globalfishingwatch.org/terms-of-use (last modified 2021-05-21) and the API's page on licences and rate limits.
+    The dataset's page shows its licence only to a logged-in user.
+  attribution: not applicable
+  pass_on: conditions
+  conditions: non-commercial; a work made from it carries the same terms
+  open: >
+    a non-commercial list cannot sit in a table passed on under OpenStreetMap's ODbL, which allows commercial use. So
+    the list is not read (decided 2026-12-03). With GFW's permission it could return.
+
+osm:
+  what: OpenStreetMap's features with a port tag (harbour=* worldwide, 2026-09; five tags from Greenland to the Mediterranean, 2026-11-14)
+  file: raw/ports_osm.gpkg, raw/ports_osm_20261114.gpkg and raw/osm_20261114/ (fetch/osm.R)
+  file_dated: 2026-05-08 (the old repository's file, which the feature script calls the fetch of 2026-09, not settled), 2026-11-14
+  licence: ODbL 1.0
+  read: >
+    openstreetmap.org/copyright, and the OSM Foundation's Collective Database Guideline and Horizontal Map Layers
+    Guideline
+  attribution: OpenStreetMap credited, and the ODbL named and linked
+  pass_on: conditions
+  conditions: share-alike; no non-commercial condition
+  open: >
+    by the Foundation's guidelines, OSM and other data stay a collective database, with share-alike on the OSM part
+    alone, only where a feature type is all OSM or all not OSM in a region. Its own counter-example is a list of
+    restaurants completed from OSM with the duplicates removed. Claude's reading, not the Foundation's words:
+    `landing_site` is that case for ports, so the whole table, used publicly, falls under share-alike.
+
+osm_landing:
+  what: OpenStreetMap's small landings (slipways, piers, quays, small-craft facilities, moorings, breakwaters, groynes) over Italy, Greece, Spain, Portugal, Denmark, France and Iceland
+  file: raw/landings_osm_20261114.gpkg and raw/landings_osm_20261114/ (fetch/osm_landing.R)
+  file_dated: 2026-11-14
+  licence: ODbL 1.0
+  read: as osm
+  attribution: as osm
+  pass_on: conditions
+  conditions: share-alike; no non-commercial condition
+  open: as osm
+
+natural_earth:
+  what: Natural Earth's 10 m countries and coastline (rnaturalearthhires), the context behind `iso_geo`, `on_land` and `d_coast_km`
+  file: none; read from the R package at run time
+  licence: public domain
+  read: naturalearthdata.com/about/terms-of-use
+  attribution: none required
+  pass_on: "yes"
+  conditions: none
+  open: nothing
+
+mdr_location:
+  what: DG MARE's Master Data Register, code list LOCATION; fetched, read by no script yet
+  file: raw/mdr_location_20261114.xls (fetch/mdr_location.R)
+  file_dated: 2026-11-14
+  licence: not established
+  read: commission.europa.eu/legal-notice_en; CIRCABC refused the fetch
+  attribution: by the Commission's general notice, credit given and changes indicated
+  pass_on: not established
+  open: no page read says that the Commission's reuse decision covers the MDR or CIRCABC

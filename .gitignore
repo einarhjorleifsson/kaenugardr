@@ -1,0 +1,7 @@
+.Renviron
+.Rhistory
+.RData
+.Rproj.user
+*.parquet
+*.gpkg
+*.rds
